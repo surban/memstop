@@ -15,9 +15,11 @@ Memstop is designed to prevent crashes caused by memory exhaustion in parallel p
 When loaded as a shared object (via `LD_PRELOAD`), memstop automatically runs before your application's and all subprocesses' `main()` functions. It:
 
 1. Reads system memory information from `/proc/meminfo`
-2. Calculates the required available memory percentage (default: 10%)
-3. Waits until the specified percentage of memory is available
-4. Releases control to your application once memory requirements are met
+2. Reads the memory limits and usage of its cgroup and all parent cgroups, for example of a container
+   or a systemd unit with `MemoryMax=`
+3. Calculates the required available memory percentage (default: 10%)
+4. Waits until the specified percentage of memory is available, both in the system and within each limit
+5. Releases control to your application once memory requirements are met
 
 ## Build
 
